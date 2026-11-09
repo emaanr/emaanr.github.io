@@ -43,10 +43,21 @@ if (groupCrumb) crumbs.splice(-1, 0, { crumb: groupCrumb, last: false });
     gap: 0.5rem;
     list-style: none;
     padding: 0;
+    min-width: 0;
   }
   #breadcrumbs li {
     display: flex;
     gap: 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #breadcrumbs li:last-child {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  #breadcrumbs li:last-child .muted:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   a {
     color: var(--lavender-400);
