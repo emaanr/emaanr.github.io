@@ -26,13 +26,13 @@ const recentThoughts = sortBy((await getCollection("readThoughts")).filter(undra
       <!-- Blog -->
       <section id="blog">
         <h1>Blog</h1>
-        <p>Posts about anything really. <a href="/read/blog">All posts ⟶</a></p>
+        <p>Posts about anything really.<a href="/read/blog"> All posts ⟶</a></p>
         <Posts posts={recentBlog} path="blog" />
       </section>
       <!-- Notes -->
       <section id="notes">
         <h1>Notes</h1>
-        <p>Notes on different topics. <a href="/read/notes">All notes ⟶</a></p>
+        <p>Notes on different topics.<a href="/read/notes"> All notes ⟶</a></p>
         <Posts posts={recentNotes} path="notes" open />
       </section>
       <!-- Thoughts -->
@@ -40,7 +40,7 @@ const recentThoughts = sortBy((await getCollection("readThoughts")).filter(undra
         <h1>Thoughts</h1>
         <p>
           My <MK href="https://blog.mikail-khan.com/updates">friend</MK> said the problem with Twitter is that it has other people on it, and I agree.
-          <a href="/read/thoughts">All thoughts ⟶</a>
+          <a href="/read/thoughts"> All thoughts ⟶</a>
         </p>
         <Entries gap>
           {

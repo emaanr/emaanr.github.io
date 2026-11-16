@@ -3,7 +3,8 @@
 type Groupable = {
   data: {
     group?: string;
-    order?: number;
+    order?: number | "c" | "u";
+    created: Date;
     updated: Date;
   };
 };
@@ -21,8 +22,32 @@ const groupMap = <T extends Groupable>(entries: T[]) => {
 }
 
 const groupOrder = <T extends Groupable>(groupies: T[]) => {
-  return [...groupies].sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
-}
+  if (!groupies.length) return [];
+
+  const mode = groupies[0].data.order;
+
+  const consistent = groupies.every(({ data }) =>
+    typeof mode === "number"
+      ? typeof data.order === "number"
+      : data.order === mode
+  );
+
+  if (mode === undefined || !consistent) {
+    throw new Error("Inconsistent Group Ordering.");
+  }
+
+  return [...groupies].sort((a, b) => {
+    if (mode === "c") {
+      return b.data.created.valueOf() - a.data.created.valueOf();
+    }
+
+    if (mode === "u") {
+      return b.data.updated.valueOf() - a.data.updated.valueOf();
+    }
+
+    return (a.data.order as number) - (b.data.order as number);
+  });
+};
 
 export function groupEntries<T extends Groupable>(entries: T[]) {
   const standalones: Standalone<T>[] = entries.filter(

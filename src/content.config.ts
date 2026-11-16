@@ -4,12 +4,14 @@ import { z } from 'astro/zod'
 
 const tags = z.enum([
   // Computers
+  'Programming',
   'Computers',
   // Web
   'Web',
+  'Vue',
+  'Angular',
   'JavaScript',
   'TypeScript',
-  'Vue',
   // Embedded
   'Embedded',
   'ESP32',
@@ -72,7 +74,10 @@ const readNotes = defineCollection({
     tags: z.array(tags).default([]),
     tz,
     group: z.string().optional(),
-    order: z.number().optional()
+    order: z.union([
+      z.number(),
+      z.enum(["c", "u"])
+    ]).optional()
   }).refine((data) => (data.group === undefined) === (data.order === undefined))
 })
 
