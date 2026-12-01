@@ -3,11 +3,10 @@ import Breadcrumbs from "@components/ui/Breadcrumbs.astro";
 
 interface Props {
   currentCrumb?: string;
-  groupCrumb?: string;
 }
 
-const { currentCrumb, groupCrumb } = Astro.props;
+const { currentCrumb } = Astro.props;
 ---
 
-<Breadcrumbs currentCrumb={currentCrumb} groupCrumb={groupCrumb} />
+<Breadcrumbs currentCrumb={currentCrumb} />
 <slot />

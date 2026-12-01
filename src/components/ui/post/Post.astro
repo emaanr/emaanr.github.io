@@ -5,21 +5,20 @@ import Tags from "@components/ui/tags/Tags.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  post: CollectionEntry<"readBlog"> | CollectionEntry<"readNotes">;
-  path: "blog" | "notes";
+  post: CollectionEntry<"readPosts">;
 }
 
-const { post, path } = Astro.props;
+const { post } = Astro.props;
 ---
 
-<Entry variant="post" href={`/read/${path}/${post.id}`}>
+<Entry variant="post" href={`/read/${post.id}`}>
   <div class="lhs">
-    <p>{post.data.title}</p>
+    <p class="title">{post.data.title}</p>
     <div class="tags">
       <Tags tags={post.data.tags} />
     </div>
   </div>
-  <span>{formatDate(post.data.updated)}</span>
+  <span class="date">{formatDate(post.data.updated)}</span>
 </Entry>
 
 <style>
@@ -28,10 +27,24 @@ const { post, path } = Astro.props;
     flex-direction: row;
     align-items: center;
     gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+
+    .title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
 
   .tags {
     display: contents;
+  }
+
+  .date {
+    flex-shrink: 1;
+    white-space: nowrap;
   }
 
   @media (max-width: 600px) {

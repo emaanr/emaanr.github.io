@@ -6,19 +6,17 @@ import Metadata from "@components/ui/Metadata.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  post: CollectionEntry<"readBlog"> | CollectionEntry<"readNotes"> | CollectionEntry<"execProjects">;
+  post: CollectionEntry<"readPosts"> | CollectionEntry<"execProjects">;
 }
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-
 const currentCrumb = post.data.title;
-const groupCrumb = "group" in post.data ? post.data.group : undefined;
 ---
 
 <Layout>
   <article id="post">
-    <BreadcrumbsLayout currentCrumb={currentCrumb} groupCrumb={groupCrumb}>
+    <BreadcrumbsLayout currentCrumb={currentCrumb}>
       <div class="markdown">
         <Metadata updated={post.data.updated} created={post.data.created} tags={post.data.tags} />
         <Content />
