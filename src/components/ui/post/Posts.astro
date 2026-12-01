@@ -2,31 +2,27 @@
 import Entries from "@components/ui/entry/Entries.astro";
 import EntriesGroup from "@components/ui/entry/EntriesGroup.astro";
 import Post from "@components/ui/post/Post.astro";
-import type { Standalone, Group } from "@utils/group.ts";
-import type { CollectionEntry } from "astro:content";
-
-type Post = CollectionEntry<"readBlog"> | CollectionEntry<"readNotes">;
+import type { Post as PostType, Group as GroupType } from "@utils/group.ts";
 
 interface Props {
-  posts: (Standalone<Post> | Group<Post>)[];
-  path: "blog" | "notes";
+  posts: (PostType | GroupType)[];
   open?: boolean;
 }
 
-const { posts, path, open = false } = Astro.props;
+const { posts, open = false } = Astro.props;
 ---
 
 <Entries bordered>
   {
     posts.map((post) =>
       post.type === "group" ? (
-        <EntriesGroup group={post.group} updated={post.updated} open={open}>
-          {post.groupies.map((groupie) => (
-            <Post post={groupie} path={path} />
+        <EntriesGroup group={post.entry.data.title} updated={post.updated} open={open}>
+          {post.children.map((child) => (
+            <Post post={child} />
           ))}
         </EntriesGroup>
       ) : (
-        <Post post={post.entry} path={path} />
+        <Post post={post.entry} />
       ),
     )
   }
