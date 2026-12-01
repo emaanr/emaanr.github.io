@@ -20,7 +20,7 @@ tz: "America/New_York"
 - Pokemon DPP
 - Pokemon HGSS
 - Pokemon B(2)W(2)
-- Splatoon 2 + Octo Expansion
+- Splatoon 2/3 + Octo Expansion
 - Kingdom Hearts (I, II, 358/2 Days, BBS)
 - Zero Escape: The Nonary Games
   - Nine Hours, Nine Persons, Nine Doors

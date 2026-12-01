@@ -38,7 +38,10 @@ const tz = z.enum([
 ])
 
 const execProjects = defineCollection({
-  loader: glob({ base: './src/content/exec', pattern: '**/*.{md,mdx}' }),
+  loader: glob({
+    base: './src/content/exec',
+    pattern: '**/*.{md,mdx}'
+  }),
   schema: ({ image }) => z.object({
     draft: z.boolean().default(false),
     title: z.string(),
@@ -52,20 +55,11 @@ const execProjects = defineCollection({
   })
 })
 
-const readBlog = defineCollection({
-  loader: glob({ base: './src/content/read/blog', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    draft: z.boolean().default(false),
-    title: z.string(),
-    created: z.coerce.date(),
-    updated: z.coerce.date(),
-    tags: z.array(tags).default([]),
-    tz
-  })
-})
-
-const readNotes = defineCollection({
-  loader: glob({ base: './src/content/read/notes', pattern: '**/*.{md,mdx}' }),
+const readPosts = defineCollection({
+  loader: glob({
+    base: './src/content/read',
+    pattern: '{blog,notes,changelogs,devlogs}/**/*.{md,mdx}'
+  }),
   schema: z.object({
     draft: z.boolean().default(false),
     title: z.string(),
@@ -73,16 +67,26 @@ const readNotes = defineCollection({
     updated: z.coerce.date(),
     tags: z.array(tags).default([]),
     tz,
-    group: z.string().optional(),
-    order: z.union([
-      z.number(),
-      z.enum(["c", "u"])
-    ]).optional()
-  }).refine((data) => (data.group === undefined) === (data.order === undefined))
+    order: z.number().optional()
+  })
+})
+
+const readGroups = defineCollection({
+  loader: glob({
+    base: './src/content/read',
+    pattern: '{blog,notes,changelogs,devlogs}/**/index.yaml'
+  }),
+  schema: z.object({
+    title: z.string(),
+    sort: z.enum(['m', 'c', 'u']) // Manual, Created, Updated
+  })
 })
 
 const readThoughts = defineCollection({
-  loader: glob({ base: './src/content/read/thoughts', pattern: '**/*.{md,mdx}' }),
+  loader: glob({
+    base: './src/content/read/thoughts',
+    pattern: '**/*.{md,mdx}'
+  }),
   schema: z.object({
     draft: z.boolean().default(false),
     created: z.coerce.date(),
@@ -91,4 +95,9 @@ const readThoughts = defineCollection({
   })
 })
 
-export const collections = { execProjects, readBlog, readNotes, readThoughts }
+export const collections = {
+  execProjects,
+  readPosts,
+  readGroups,
+  readThoughts
+}

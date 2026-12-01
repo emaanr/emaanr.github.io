@@ -1,22 +1,16 @@
 ---
 import { groupByYear } from "@utils/date";
-import { groupEntries } from "@utils/group";
 import Posts from "@components/ui/post/Posts.astro";
-import type { CollectionEntry } from "astro:content";
-
-type Post = CollectionEntry<"readBlog"> | CollectionEntry<"readNotes">;
+import type { Post, Group } from "@utils/group";
 
 interface Props {
-  posts: Post[];
-  path: "blog" | "notes";
+  posts: (Post | Group)[];
+  title?: string;
 }
 
-const { posts, path } = Astro.props;
+const { posts, title } = Astro.props;
 
-// Filter Drafts in Production
-const undrafted = (post: Post) => (import.meta.env.PROD ? post.data.draft !== true : true);
-
-const grouped = groupByYear(groupEntries(posts.filter(undrafted)), (e) => e.updated);
+const grouped = groupByYear(posts, (e) => e.updated);
 
 const years = Object.keys(grouped)
   .map(Number)
@@ -24,16 +18,24 @@ const years = Object.keys(grouped)
 ---
 
 {
-  years.map((year) => (
-    <section class="year">
-      <h1>{year}</h1>
-      <Posts posts={grouped[year]} path={path} />
+  title ? (
+    <section class="group">
+      <h1>{title}</h1>
+      <Posts posts={posts} />
     </section>
-  ))
+  ) : (
+    years.map((year) => (
+      <section class="year">
+        <h1>{year}</h1>
+        <Posts posts={grouped[year]} />
+      </section>
+    ))
+  )
 }
 
 <style>
-  .year {
+  .year,
+  .group {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;

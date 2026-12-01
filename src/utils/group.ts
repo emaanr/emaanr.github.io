@@ -1,71 +1,81 @@
-// Relevant Fields for Groupability
-// Type T must contain Groupable's Fields to use these function
-type Groupable = {
-  data: {
-    group?: string;
-    order?: number | "c" | "u";
-    created: Date;
-    updated: Date;
-  };
+import type { CollectionEntry } from "astro:content";
+
+type PostEntry = CollectionEntry<"readPosts">;
+type GroupEntry = CollectionEntry<"readGroups">;
+
+export type Post = {
+  type: "post";
+  entry: PostEntry;
+  updated: Date;
 };
 
-export type Standalone<T> = { type: "standalone"; entry: T; updated: Date };
-export type Group<T> = { type: "group"; group: string; updated: Date; groupies: T[] };
+export type Group = {
+  type: "group";
+  entry: GroupEntry;
+  updated: Date;
+  children: PostEntry[];
+};
 
-const groupMap = <T extends Groupable>(entries: T[]) => {
-  const groups = new Map<string, T[]>();
-  for (const entry of entries) {
-    const group = entry.data.group;
-    if (group) groups.set(group, [...(groups.get(group) ?? []), entry]);
-  }
-  return groups;
-}
+const parentId = (id: string) =>
+  id.slice(0, id.lastIndexOf("/"));
 
-const groupOrder = <T extends Groupable>(groupies: T[]) => {
-  if (!groupies.length) return [];
-
-  const mode = groupies[0].data.order;
-
-  const consistent = groupies.every(({ data }) =>
-    typeof mode === "number"
-      ? typeof data.order === "number"
-      : data.order === mode
-  );
-
-  if (mode === undefined || !consistent) {
-    throw new Error("Inconsistent Group Ordering.");
+const groupOrder = (
+  children: PostEntry[],
+  sort: GroupEntry["data"]["sort"]
+) => {
+  if (
+    sort === "m" && children.some(({ data }) => data.order === undefined)
+  ) {
+    throw new Error("Missing Manual Ordering on Parent or Child");
   }
 
-  return [...groupies].sort((a, b) => {
-    if (mode === "c") {
-      return b.data.created.valueOf() - a.data.created.valueOf();
+  return [...children].sort((a, b) => {
+    if (sort === "m") {
+      return a.data.order! - b.data.order!;
     }
 
-    if (mode === "u") {
-      return b.data.updated.valueOf() - a.data.updated.valueOf();
-    }
-
-    return (a.data.order as number) - (b.data.order as number);
+    const field = sort === "c" ? "created" : "updated";
+    return b.data[field].valueOf() - a.data[field].valueOf();
   });
 };
 
-export function groupEntries<T extends Groupable>(entries: T[]) {
-  const standalones: Standalone<T>[] = entries.filter(
-    (entry) => !entry.data.group
-  ).map(
-    (entry) => ({ type: "standalone", entry, updated: entry.data.updated })
-  );
+export function groupEntries(
+  posts: PostEntry[],
+  groups: GroupEntry[],
+  sort?: GroupEntry["data"]["sort"]
+): (Post | Group)[] {
+  const grouped: Group[] = [];
 
-  const groups: Group<T>[] = [...groupMap(entries.filter(
-    (entry) => entry.data.group
-  ))].map(
-    ([group, groupies]) => ({
+  for (const group of groups) {
+    const children = posts.filter(
+      post => parentId(post.id) === group.id
+    );
+
+    if (!children.length) continue;
+
+    grouped.push({
       type: "group",
-      group,
-      updated: new Date(Math.max(...groupies.map((c) => c.data.updated.valueOf()))),
-      groupies: groupOrder(groupies)
-    })
-  );
+      entry: group,
+      updated: new Date(
+        Math.max(
+          ...children.map(child => child.data.updated.valueOf())
+        )
+      ),
+      children: groupOrder(children, sort ?? group.data.sort)
+    });
+  }
 
-  return [...standalones, ...groups].sort((a, b) => b.updated.valueOf() - a.updated.valueOf());
+  const ungrouped: Post[] = posts
+    .filter(post =>
+      !groups.some(group => group.id === parentId(post.id))
+    )
+    .map(entry => ({
+      type: "post",
+      entry,
+      updated: entry.data.updated
+    }));
+
+  return [...ungrouped, ...grouped].sort(
+    (a, b) => b.updated.valueOf() - a.updated.valueOf()
+  );
 }

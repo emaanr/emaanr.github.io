@@ -1,0 +1,18 @@
+---
+import Layout from "@layouts/Layout.astro";
+import BreadcrumbsLayout from "@layouts/BreadcrumbsLayout.astro";
+import PostsLayout from "@layouts/PostsLayout.astro";
+import { getReadContent, undrafted } from "@utils/read";
+import { groupEntries } from "@utils/group";
+
+const { posts, groups } = await getReadContent("devlogs");
+const grouped = groupEntries(posts.filter(undrafted), groups);
+---
+
+<Layout>
+  <div id="posts">
+    <BreadcrumbsLayout>
+      <PostsLayout posts={grouped} />
+    </BreadcrumbsLayout>
+  </div>
+</Layout>
