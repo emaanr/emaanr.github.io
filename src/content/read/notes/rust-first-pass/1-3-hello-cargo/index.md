@@ -3,7 +3,7 @@ draft: false
 title: '1.3. Hello, Cargo!'
 created: 2026-11-30T00:00:00
 updated: 2026-11-30T00:00:00
-tags: [Programming Languages, Rust]
+tags: [Rust]
 tz: "America/New_York"
 order: 1.3
 ---

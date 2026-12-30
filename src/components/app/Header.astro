@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import ER from "@images/ER.png";
+import E from "@images/E.png";
+import R from "@images/R.png";
 
 interface Props {
   subheader?: string;
@@ -16,15 +18,21 @@ const getSubheader = (pathname: string): string => {
   return subheaderRules.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? "emaan rana";
 };
 
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
 const { subheader = getSubheader(Astro.url.pathname) } = Astro.props;
 ---
 
 <header>
   <nav>
     <a href="/exec">exec</a>
-    <a href="/">
+
+    <a href={path === "/" ? undefined : "/"} class="logo">
       <Image src={ER} alt="ER" />
+      <Image src={E} alt="" class="overlay e" />
+      <Image src={R} alt="" class="overlay r" />
     </a>
+
     <a href="/read">read</a>
   </nav>
   <span>{subheader}</span>
@@ -50,15 +58,22 @@ const { subheader = getSubheader(Astro.url.pathname) } = Astro.props;
   document.addEventListener("astro:page-load", () => {
     navigating = false;
     const span = document.querySelector("header span")!;
+    const e = document.querySelector(".overlay.e")!;
+    const r = document.querySelector(".overlay.r")!;
     const currentSubheader = span.textContent!; // Server-rendered text is already correct
 
-    const set = (text: string) => {
-      if (!navigating) span.textContent = text;
+    const set = (text: string, pathname?: string) => {
+      if (navigating) return;
+
+      span.textContent = text;
+
+      e.classList.toggle("active", pathname === "/exec" || pathname === "/");
+      r.classList.toggle("active", pathname === "/read" || pathname === "/");
     };
 
-    document.querySelectorAll<HTMLAnchorElement>("nav a").forEach((a) => {
+    document.querySelectorAll<HTMLAnchorElement>("nav a[href]").forEach((a) => {
       const text = getSubheader(a.pathname);
-      a.onmouseenter = () => set(text); // Show hovered link's subheader
+      a.onmouseenter = () => set(text, a.pathname); // Show hovered link's subheader
       a.onmouseleave = () => set(currentSubheader); // Restore current page's subheader
     });
   });
@@ -90,6 +105,10 @@ const { subheader = getSubheader(Astro.url.pathname) } = Astro.props;
     font-family: "Press Start 2P", system-ui;
     font-weight: 400;
     font-style: normal;
+
+    &:not([href]) {
+      pointer-events: none;
+    }
   }
 
   nav img {
@@ -97,5 +116,29 @@ const { subheader = getSubheader(Astro.url.pathname) } = Astro.props;
     width: 87px;
     height: auto;
     image-rendering: pixelated;
+  }
+
+  .logo {
+    position: relative;
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: auto;
+      opacity: 0;
+
+      &.active {
+        opacity: 1;
+      }
+    }
+  }
+
+  .e {
+    left: 0;
+  }
+
+  .r {
+    right: 0;
   }
 </style>

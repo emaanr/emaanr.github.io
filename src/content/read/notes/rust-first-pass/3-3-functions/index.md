@@ -3,7 +3,7 @@ draft: false
 title: '3.3. Functions'
 created: 2026-11-30T00:00:00
 updated: 2026-12-08T00:00:00
-tags: [Programming Languages, Rust]
+tags: [Rust]
 tz: "America/New_York"
 order: 3.3
 ---

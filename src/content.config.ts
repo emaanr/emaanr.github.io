@@ -4,7 +4,6 @@ import { z } from 'astro/zod'
 
 const tags = z.enum([
   // Computers
-  'Programming',
   'Computers',
   // Web
   'Web',
@@ -20,7 +19,6 @@ const tags = z.enum([
   // OS
   'Linux',
   // Programming Languages
-  'Programming Languages',
   'C',
   'Rust',
   // Mobile

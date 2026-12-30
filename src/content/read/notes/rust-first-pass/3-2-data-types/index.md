@@ -3,7 +3,7 @@ draft: false
 title: '3.2. Data Types'
 created: 2026-10-26T00:00:00
 updated: 2026-10-26T00:00:00
-tags: [Programming Languages, Rust]
+tags: [Rust]
 tz: "America/New_York"
 order: 3.2
 ---
