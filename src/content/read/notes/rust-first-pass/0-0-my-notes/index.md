@@ -8,9 +8,9 @@ tz: "America/New_York"
 order: 0.0
 ---
 
-# 0.0. My Notes
+# My Notes
 
-> I'll clean ths up later, just dumping some extra mental processing.
+> I'll clean this up later, just dumping some extra mental processing.
 
 ## 4.1. What Is Ownership?
 

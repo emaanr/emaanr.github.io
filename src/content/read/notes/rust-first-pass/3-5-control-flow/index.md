@@ -8,6 +8,8 @@ tz: "America/New_York"
 order: 3.5
 ---
 
+> <a href="https://rust-book.cs.brown.edu/ch03-05-control-flow.html" target="_blank" rel="noopener noreferrer">3.5. Control Flow</a>
+
 # Control Flow
 
 - It seems that Rust doesnt require parentheses for control flow constructs, although they may be useful for specificity when using logical operators like `&&` and `||`.

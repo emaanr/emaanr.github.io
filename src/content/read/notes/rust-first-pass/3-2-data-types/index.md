@@ -8,6 +8,8 @@ tz: "America/New_York"
 order: 3.2
 ---
 
+> <a href="https://rust-book.cs.brown.edu/ch03-02-data-types.html" target="_blank" rel="noopener noreferrer">3.2. Data Types</a>
+
 # Data Types
 
 - There are "scalar" and "compound" data type subsets

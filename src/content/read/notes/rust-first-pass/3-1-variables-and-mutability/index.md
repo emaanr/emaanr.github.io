@@ -8,6 +8,8 @@ tz: "America/New_York"
 order: 3.1
 ---
 
+> <a href="https://rust-book.cs.brown.edu/ch03-01-variables-and-mutability.html" target="_blank" rel="noopener noreferrer">3.1. Variables & Mutability</a>
+
 # Variables & Mutability
 
 - Variables are immutable by default

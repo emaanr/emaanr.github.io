@@ -8,6 +8,8 @@ tz: "America/New_York"
 order: 3.3
 ---
 
+> <a href="https://rust-book.cs.brown.edu/ch03-03-how-functions-work.html" target="_blank" rel="noopener noreferrer">3.3. Functions</a>
+
 # Functions
 
 - `fn`: Keyword used to declare functions.

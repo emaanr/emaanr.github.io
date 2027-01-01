@@ -8,7 +8,9 @@ tz: "America/New_York"
 order: 1.3
 ---
 
-# 1.3. Hello, Cargo!
+> <a href="https://rust-book.cs.brown.edu/ch01-03-hello-cargo.html" target="_blank" rel="noopener noreferrer">1.3. Hello, Cargo!</a>
+
+# Hello, Cargo!
 
 - `cargo`
   - Rust's build system and package manager.

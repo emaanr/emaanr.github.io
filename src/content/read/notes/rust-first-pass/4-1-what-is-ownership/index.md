@@ -1,6 +1,6 @@
 ---
 draft: false
-title: '4.1. What Is Ownership'
+title: '4.1. What Is Ownership?'
 created: 2026-12-31T00:00:00
 updated: 2026-12-31T00:00:00
 tags: [Rust]
@@ -8,7 +8,9 @@ tz: "America/New_York"
 order: 4.1
 ---
 
-# What Is Ownership
+> <a href="https://rust-book.cs.brown.edu/ch04-01-what-is-ownership.html" target="_blank" rel="noopener noreferrer">4.1. What Is Ownership?</a>
+
+# What Is Ownership?
 
 - The Rust Book describes ownership as a discipline for ensuring the safety of Rust programs.
 - They illustrate this by laying out what makes a Rust program safe (or unsafe).
